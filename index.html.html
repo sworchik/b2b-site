@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гранит — услуги для бизнеса</title>
+<meta name="description" content="Комплексные B2B-услуги для компаний: аудит, автоматизация, сопровождение. Работаем по договору, сдаём в срок.">
+<style>
+/* ===== База ===== */
+:root{
+  --bg:#ffffff;
+  --ink:#14181f;
+  --muted:#5b6472;
+  --line:#e6e9ef;
+  --accent:#1f5eff;
+  --accent-dark:#1246c9;
+  --soft:#f4f6fa;
+  --radius:14px;
+  --max:1160px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);
+  line-height:1.6;font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.2;letter-spacing:-.5px}
+.lead{color:var(--muted);font-size:17px;max-width:640px;margin-top:14px}
+.kicker{
+  display:inline-block;font-size:13px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+}
+.btn{
+  display:inline-block;background:var(--accent);color:#fff;font-weight:600;
+  padding:14px 28px;border-radius:10px;border:0;cursor:pointer;font-size:16px;
+  transition:background .15s ease,transform .15s ease;
+}
+.btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.btn-ghost{
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+}
+.btn-ghost:hover{background:var(--soft);border-color:#d4dae4}
+
+/* ===== Шапка ===== */
+header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.3px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:28px;font-size:15px;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.nav .btn{padding:10px 20px;font-size:15px}
+@media(max-width:820px){.nav-links{display:none}}
+
+/* ===== Герой ===== */
+.hero{padding:110px 0 96px;background:
+  radial-gradient(600px 300px at 85% 10%,rgba(31,94,255,.08),transparent 60%),
+  radial-gradient(500px 260px at 5% 90%,rgba(31,94,255,.06),transparent 60%);
+}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.1;letter-spacing:-1px;max-width:760px}
+.hero .lead{font-size:18px;margin:20px 0 32px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:48px;margin-top:56px;flex-wrap:wrap}
+.stat b{font-size:28px;letter-spacing:-.5px;display:block}
+.stat span{color:var(--muted);font-size:14px}
+
+/* ===== Услуги ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:48px}
+.card{
+  border:1px solid var(--line);border-radius:var(--radius);padding:30px;
+  transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease;background:#fff;
+}
+.card:hover{border-color:#c9d6f5;box-shadow:0 10px 30px rgba(20,24,31,.06);transform:translateY(-3px)}
+.card .icon{
+  width:44px;height:44px;border-radius:10px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--accent);
+}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.card .price{margin-top:16px;font-weight:600;font-size:15px}
+
+/* ===== Преимущества ===== */
+.section-soft{background:var(--soft)}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:48px}
+.feat{background:#fff;border-radius:var(--radius);padding:26px;border:1px solid var(--line)}
+.feat b{display:block;font-size:16px;margin-bottom:6px}
+.feat p{color:var(--muted);font-size:14.5px}
+
+/* ===== Этапы ===== */
+.steps{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:step}
+.step{position:relative;padding-top:14px}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-size:14px;font-weight:700;color:var(--accent);
+  display:inline-flex;align-items:center;justify-content:center;
+  width:38px;height:38px;border:1.5px solid var(--accent);border-radius:50%;margin-bottom:16px;
+}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:14.5px}
+
+/* ===== Кейсы ===== */
+.case{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  border-top:1px solid var(--line);padding:40px 0;
+}
+.case:first-of-type{border-top:0}
+.case:nth-child(even) .case-body{order:2}
+.case-body h3{font-size:22px;margin:8px 0 12px}
+.case-body p{color:var(--muted);font-size:15.5px}
+.case-metric{display:flex;gap:36px;margin-top:22px}
+.case-metric b{font-size:26px;display:block;letter-spacing:-.5px}
+.case-metric span{color:var(--muted);font-size:13.5px}
+.case-visual{
+  aspect-ratio:4/3;border-radius:var(--radius);
+  background:linear-gradient(135deg,#e8eefc,#f6f8fd);
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  color:#9aa7bd;font-size:14px;
+}
+@media(max-width:760px){.case{grid-template-columns:1fr}.case:nth-child(even) .case-body{order:0}}
+
+/* ===== Отзывы ===== */
+.quote{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+}
+.quote p{font-size:15.5px}
+.quote footer{margin-top:18px;display:flex;align-items:center;gap:12px}
+.quote .avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+.quote b{font-size:14.5px;display:block}
+.quote span{color:var(--muted);font-size:13px}
+
+/* ===== CTA ===== */
+.cta{
+  background:var(--ink);color:#fff;border-radius:20px;padding:64px 56px;
+  display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;
+}
+.cta h2{max-width:520px}
+.cta p{color:#aab3c2;margin-top:12px;max-width:480px}
+.cta .btn{background:var(--accent)}
+@media(max-width:760px){.cta{padding:44px 28px}}
+
+/* ===== Контакты/футер ===== */
+footer{padding:56px 0 40px;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.foot small{color:var(--muted);font-size:13.5px}
+.contacts{display:flex;gap:36px;flex-wrap:wrap;font-size:14.5px}
+.contacts b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<!-- Шапка -->
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">Гранит<span>.</span></a>
+    <nav class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#cases">Кейсы</a>
+      <a href="#steps">Этапы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="#cta" class="btn">Обсудить задачу</a>
+  </div>
+</header>
+
+<!-- Герой -->
+<section class="hero">
+  <div class="wrap">
+    <h1>Помогаем компаниям работать быстрее и дешевле</h1>
+    <p class="lead">Аудит процессов, автоматизация рутины и сопровождение. Работаем по договору с фиксированным бюджетом и сдаём проекты в срок.</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn">Получить расчёт</a>
+      <a href="#cases" class="btn btn-ghost">Смотреть кейсы</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>12 лет</b><span>на рынке B2B-услуг</span></div>
+      <div class="stat"><b>340+</b><span>реализованных проектов</span></div>
+      <div class="stat"><b>97%</b><span>клиентов продлевают договор</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Услуги -->
+<section id="services">
+  <div class="wrap">
+    <span class="kicker">Услуги</span>
+    <h2>Что мы делаем</h2>
+    <p class="lead">Три направления, в которых мы эксперты. Никаких «делаем всё подряд».</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <h3>Аудит процессов</h3>
+        <p>Находим узкие места и точки роста. По итогам — понятный план с экономикой каждого шага.</p>
+        <div class="price">от 150 000 ₽ · 2 недели</div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+        <h3>Автоматизация</h3>
+        <p>Внедряем CRM, учёт и интеграции. Убираем ручной труд и ошибки операторов.</p>
+        <div class="price">от 300 000 ₽ · от 1 месяца</div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Сопровождение</h3>
+        <p>Поддержка команды на аутсорсе: регламенты, обучение, SLA на реакцию 4 часа.</p>
+        <div class="price">от 80 000 ₽/мес</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Преимущества -->
+<section class="section-soft">
+  <div class="wrap">
+    <span class="kicker">Почему мы</span>
+    <h2>Работать с нами спокойно</h2>
+    <div class="feat-grid">
+      <div class="feat"><b>Договор и фикс-цена</b><p>Бюджет известен до старта. Доплаты только по согласованным изменениям.</p></div>
+      <div class="feat"><b>Личный менеджер</b><p>Один ответственный на проект. Отвечает в течение рабочего дня, а не «поставил в очередь».</p></div>
+      <div class="feat"><b>Прозрачные этапы</b><p>Отчёт раз в неделю: что сделано, что дальше, где риски. Доступ к трекеру задач 24/7.</p></div>
+      <div class="feat"><b>Гарантия сроков</b><p>Просрочили — платим неустойку по договору. За 12 лет платили дважды.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Этапы -->
+<section id="steps">
+  <div class="wrap">
+    <span class="kicker">Как работаем</span>
+    <h2>От заявки до запуска за 4 шага</h2>
+    <div class="steps">
+      <div class="step"><h3>Заявка и созвон</h3><p>30 минут: слушаем задачу, задаём вопросы, честно говорим, подходим ли мы.</p></div>
+      <div class="step"><h3>Предложение</h3><p>Через 3 рабочих дня — план, смета и сроки. Без скрытых работ.</p></div>
+      <div class="step"><h3>Реализация</h3><p>Работаем недельными спринтами, показываем результат каждую пятницу.</p></div>
+      <div class="step"><h3>Запуск и поддержка</h3><p>Сдаём, обучаем команду и остаёмся на связи по SLA.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Кейсы -->
+<section id="cases" class="section-soft">
+  <div class="wrap">
+    <span class="kicker">Кейсы</span>
+    <h2>Результаты, которые видно в цифрах</h2>
+    <div style="margin-top:16px">
+      <div class="case">
+        <div class="case-body">
+          <span class="kicker" style="margin-bottom:0">Логистика</span>
+          <h3>Сетевой перевозчик, 9 филиалов</h3>
+          <p>Автоматизировали диспетчеризацию и документооборот. Убрали 4 ручных операции и сократили штат операторов без увольнений — людей перевели на аналитику.</p>
+          <div class="case-metric">
+            <div><b>−38%</b><span>затрат на обработку заказа</span></div>
+            <div><b>5 мес.</b><span>окупаемость проекта</span></div>
+          </div>
+        </div>
+        <div class="case-visual">[ место для скриншота дашборда ]</div>
+      </div>
+      <div class="case">
+        <div class="case-body">
+          <span class="kicker" style="margin-bottom:0">Производство</span>
+          <h3>Завод металлоконструкций</h3>
+          <p>Провели аудит и внедрили учёт сырья и готовой продукции. Руководство впервые увидело себестоимость в реальном времени.</p>
+          <div class="case-metric">
+            <div><b>+11%</b><span>маржинальность за год</span></div>
+            <div><b>−70%</b><span>времени на инвентаризацию</span></div>
+          </div>
+        </div>
+        <div class="case-visual">[ место для фото производства ]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Отзывы -->
+<section id="reviews">
+  <div class="wrap">
+    <span class="kicker">Отзывы</span>
+    <h2>Что говорят клиенты</h2>
+    <div class="cards">
+      <div class="quote">
+        <p>«Боялись, что автоматизация растянется на год. Сделали за четыре месяца, все обещанные цифры подтвердились.»</p>
+        <footer><div class="avatar">ИК</div><div><b>Ирина Ковалёва</b><span>Операционный директор, ТК «Восток»</span></div></footer>
+      </div>
+      <div class="quote">
+        <p>«Редкий случай, когда подрядчик сам напоминает о дедлайнах, а не наоборот. Отчёты — каждую неделю, как в договоре.»</p>
+        <footer><div class="avatar">ДМ</div><div><b>Дмитрий Морозов</b><span>Генеральный директор, «ПромСталь»</span></div></footer>
+      </div>
+      <div class="quote">
+        <p>«Аудит окупился до начала внедрения — две рекомендации закрыли дыру в закупках почти в цену самого аудита.»</p>
+        <footer><div class="avatar">АС</div><div><b>Анна Соколова</b><span>Финансовый директор, «Ритейл Групп»</span></div></footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Обсудим вашу задачу за 30 минут?</h2>
+        <p>На созвоне разберём ситуацию и честно скажем, чем сможем помочь, а чем — нет.</p>
+      </div>
+      <a href="#contacts" class="btn">Записаться на созвон</a>
+    </div>
+  </div>
+</section>
+
+<!-- Футер -->
+<footer id="contacts">
+  <div class="wrap foot">
+    <div>
+      <a href="#" class="logo">Гранит<span>.</span></a>
+      <p style="margin-top:10px"><small>© 2026, ООО «Гранит»<br>ИНН 7700000000 · Москва, ул. Примерная, 12</small></p>
+    </div>
+    <div class="contacts">
+      <div><b>Телефон</b><a href="tel:+74950000000">+7 (495) 000-00-00</a></div>
+      <div><b>Почта</b><a href="mailto:hello@granit.example">hello@granit.example</a></div>
+      <div><b>Режим</b>Пн–Пт, 9:00–19:00</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
